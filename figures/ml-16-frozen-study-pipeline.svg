@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Frozen capstone study: preregistered evaluation, cluster bootstrap, and replay">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Frozen capstone study: preregistered evaluation, cluster bootstrap, and replay</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Lock every split, hyperparameter, and metric BEFORE touching the test fold — then prove exact bit-for-bit inference replay</text>
+  <rect x="24.0" y="78.0" width="128.0" height="146.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="88.0" y="98.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1. Preregister</text>
+  <text x="88.0" y="114.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">Freeze cohort split,</text>
+  <text x="88.0" y="128.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">primary metric &amp;</text>
+  <text x="88.0" y="143.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">decision threshold</text>
+  <text x="88.0" y="157.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">before touching test.</text>
+  <line x1="154.0" y1="151.0" x2="168.0" y2="151.0" stroke="#425651" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="170.0" y="78.0" width="128.0" height="146.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="234.0" y="98.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#195c4f" text-anchor="middle">2. Train &amp; Dev</text>
+  <text x="234.0" y="114.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">Fit model on train</text>
+  <text x="234.0" y="128.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">(40 mice); tune</text>
+  <text x="234.0" y="143.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">regularization on</text>
+  <text x="234.0" y="157.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">dev (12 mice).</text>
+  <line x1="300.0" y1="151.0" x2="314.0" y2="151.0" stroke="#425651" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="316.0" y="78.0" width="128.0" height="146.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="380.0" y="98.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">3. Calibrate</text>
+  <text x="380.0" y="114.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">Fit temperature T</text>
+  <text x="380.0" y="128.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">on calibration fold</text>
+  <text x="380.0" y="143.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">(10 mice) without</text>
+  <text x="380.0" y="157.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">peeking at test.</text>
+  <line x1="446.0" y1="151.0" x2="460.0" y2="151.0" stroke="#425651" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="462.0" y="78.0" width="128.0" height="146.0" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="526.0" y="98.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">4. Final Test</text>
+  <text x="526.0" y="114.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">Evaluate ONCE on</text>
+  <text x="526.0" y="128.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">untouched 10 test</text>
+  <text x="526.0" y="143.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">mice + cluster</text>
+  <text x="526.0" y="157.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">bootstrap 95% CI.</text>
+  <line x1="592.0" y1="151.0" x2="606.0" y2="151.0" stroke="#425651" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="608.0" y="78.0" width="128.0" height="146.0" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="672.0" y="98.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">5. Replay &amp; Card</text>
+  <text x="672.0" y="114.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">Shuffle columns/rows</text>
+  <text x="672.0" y="128.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">→ verify replay &lt; 10⁻⁶</text>
+  <text x="672.0" y="143.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">&amp; ship Model Card</text>
+  <text x="672.0" y="157.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">with failure modes.</text>
+  <rect x="24.0" y="240.0" width="712.0" height="98.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="260.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Choose a Frontier Bio-AI Capstone Track (portfolio pieces for Chai / Anthropic / OpenAI / Lila)</text>
+  <rect x="40.0" y="272.0" width="212.0" height="52.0" rx="7" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="146.0" y="293.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#195c4f" text-anchor="middle">Track A · Regulatory DNA &amp; SCA12</text>
+  <text x="146.0" y="311.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Fine-tune/ISM on PPP2R2B 5′ locus</text>
+  <rect x="274.0" y="272.0" width="212.0" height="52.0" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="380.0" y="293.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Track B · Protein VEP &amp; Structure</text>
+  <text x="380.0" y="311.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">ESM-2 LoRA + EGNN on B55β / PP2A</text>
+  <rect x="508.0" y="272.0" width="212.0" height="52.0" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="614.0" y="293.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">Track C · Perturbation &amp; Active Lab</text>
+  <text x="614.0" y="311.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">CountVAE + UCB closed-loop screening</text>
+</svg>

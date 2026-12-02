@@ -1,0 +1,154 @@
+[
+  [
+    "I",
+    "Phase 1 · ML Foundations & Experimental Rigor",
+    [
+      [
+        "01",
+        "01-experimental-unit",
+        "Count the animals",
+        "Learn ML's core vocabulary, meet the 72-mouse study, and catch replicate leakage before training anything.",
+        "Orientation 00–01",
+        "2–3 h"
+      ],
+      [
+        "02",
+        "02-gradients",
+        "Differentiate a prediction",
+        "Build logistic regression from scratch, derive its gradient, and unit-test your calculus with finite differences.",
+        "Parallel · S1–S2 & Part 1",
+        "3–4 h"
+      ],
+      [
+        "03",
+        "03-training",
+        "Make a network learn on purpose",
+        "Add a nonlinear hidden layer, master the 5-step PyTorch loop, and build your own trainer from scratch.",
+        "Parallel · S3–S4 & Parts 2–3",
+        "3–4 h"
+      ]
+    ]
+  ],
+  [
+    "II",
+    "Phase 2 · Genomics, Sequences & Scale",
+    [
+      [
+        "04",
+        "04-ancestry-shift",
+        "When ancestry confounds the predictor",
+        "See how clinic ancestry shortcuts break on 1000 Genomes chr22, and project out top PCs.",
+        "Part 5 · 26–29, S5, S7 & Lab 07",
+        "3–4 h"
+      ],
+      [
+        "05",
+        "05-counts",
+        "Model how a count was observed",
+        "Separate sequencing depth from biological rate and measure real overdispersion on yeast RNA-seq.",
+        "Part 6 · 30–32, S6 & Lab 06",
+        "3–4 h"
+      ],
+      [
+        "06",
+        "06-sequence-transformer",
+        "Sequence transformers and zero-shot variant scoring",
+        "Understand attention and RoPE, build a protein Transformer, and score mutations zero-shot with Δ-LLR.",
+        "Part 7 · 33–35A (Evolution)",
+        "4–6 h"
+      ],
+      [
+        "07",
+        "07-regulatory-dna",
+        "Regulatory DNA, reverse-complement CNNs and ISM",
+        "Build a strand-symmetric dilated DNA CNN on E. coli and rediscover motifs via In-Silico Mutagenesis.",
+        "Part 9 · 39–45 (+ Ch 21–22)",
+        "4–5 h"
+      ],
+      [
+        "08",
+        "08-systems",
+        "Keep training correct at scale",
+        "Budget GPU memory and verify exact microbatches, stateful restarts, bf16 precision, and activation checkpointing.",
+        "Part 9 · 40–45 (Long genomes)",
+        "3–4 h"
+      ]
+    ]
+  ],
+  [
+    "III",
+    "Phase 2 · Generative, Virtual Cells & 3D Structure",
+    [
+      [
+        "09",
+        "09-flow-matching",
+        "Conditional flow matching and denoising",
+        "Generate 3D PDB protein backbones from Gaussian noise and audit a 2D microscopy denoiser for erased spots.",
+        "Part 8 · 36–38 (Methods)",
+        "4–5 h"
+      ],
+      [
+        "10",
+        "10-single-cell",
+        "Single-cell count VAEs and perturbation baselines",
+        "Build a mini-scVI Negative Binomial VAE on PBMC3k cells and test why linear baselines beat naive VAE shifts.",
+        "Part 10 · 47–48 & Lab 09",
+        "4–6 h"
+      ],
+      [
+        "11",
+        "11-graphs",
+        "Pass messages between neighboring cells",
+        "Model tissue neighborhoods as spatial graphs and prove exact rotation and cell-reordering symmetries.",
+        "Part 10 · 48–50 (Spatial)",
+        "3–4 h"
+      ],
+      [
+        "12",
+        "12-contrastive",
+        "Align biological modalities contrastively",
+        "Align two disjoint PBMC gene views in one shared map with symmetric InfoNCE and audit shortcuts.",
+        "Part 10 · 47–50 (Multi-omics)",
+        "3–4 h"
+      ],
+      [
+        "13",
+        "13-structure-egnn",
+        "3D protein geometry and SE(3) equivariance",
+        "Build a 3D-equivariant EGNN on real PDB backbones and prove exact invariance and coordinate equivariance.",
+        "Revisit Ch 08 (+ D1–D2 PP2A)",
+        "4–6 h"
+      ]
+    ]
+  ],
+  [
+    "IV",
+    "Phase 2 · Adaptation, Active Labs & Frozen Defense",
+    [
+      [
+        "14",
+        "14-lora-transfer",
+        "Adapt a pretrained model under homology splits",
+        "Build LoRA adapters from scratch and see why full fine-tuning breaks calibration under scarce labels.",
+        "Part 11 · 51–54 (+ D3 Repeats)",
+        "4–6 h"
+      ],
+      [
+        "15",
+        "15-calibration-active",
+        "Calibration, abstention and active wet-lab design",
+        "Calibrate probabilities with temperature scaling, set clinical abstention rules, and run UCB active learning.",
+        "Part 11 · 55–56 (Clinical)",
+        "3–5 h"
+      ],
+      [
+        "16",
+        "16-capstone",
+        "Freeze a model and defend the study",
+        "Preregister candidates, SHA-256 freeze your winner, score 10 reserved mice once, and pick a Frontier Track.",
+        "Part 12 · 57–58 (+ D4–D5 SCA12)",
+        "6–10 h"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="760" height="365" role="img" aria-label="One PyTorch training step and diagnosing loss curves before scaling capacity">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="365" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">One PyTorch training step and diagnosing loss curves before scaling capacity</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Verify the 5-line gradient cycle works and inspect train vs. dev curves before ever adding wider layers</text>
+  <rect x="24.0" y="72.0" width="712.0" height="92.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Anatomy of one PyTorch optimization step (Builder 1)</text>
+  <rect x="40.0" y="102.0" width="122.0" height="48.0" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="101.0" y="122.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1. zero_grad()</text>
+  <text x="101.0" y="139.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Clear old grads</text>
+  <line x1="163.0" y1="126.0" x2="176.0" y2="126.0" stroke="#425651" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="178.0" y="102.0" width="122.0" height="48.0" rx="7" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.5"/>
+  <text x="239.0" y="122.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#195c4f" text-anchor="middle">2. logits = f(x)</text>
+  <text x="239.0" y="139.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Forward pass</text>
+  <line x1="301.0" y1="126.0" x2="314.0" y2="126.0" stroke="#425651" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="316.0" y="102.0" width="122.0" height="48.0" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="377.0" y="122.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">3. loss = L(y,ŷ)</text>
+  <text x="377.0" y="139.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Scalar objective</text>
+  <line x1="439.0" y1="126.0" x2="452.0" y2="126.0" stroke="#425651" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="454.0" y="102.0" width="122.0" height="48.0" rx="7" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="515.0" y="122.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">4. loss.backward()</text>
+  <text x="515.0" y="139.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Autograd dL/dθ</text>
+  <line x1="577.0" y1="126.0" x2="590.0" y2="126.0" stroke="#425651" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-ink)"/>
+  <rect x="592.0" y="102.0" width="122.0" height="48.0" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <text x="653.0" y="122.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#be123c" text-anchor="middle">5. opt.step()</text>
+  <text x="653.0" y="139.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">Update weights</text>
+  <rect x="24.0" y="178.0" width="224.0" height="168.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="198.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Underfit (high bias)</text>
+  <line x1="56.0" y1="222.0" x2="56.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="56.0" y1="312.0" x2="230.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="56.0,241.8 61.8,242.3 67.6,242.8 73.4,243.2 79.2,243.7 85.0,244.2 90.8,244.7 96.6,245.2 102.4,245.6 108.2,246.1 114.0,246.6 119.8,247.1 125.6,247.6 131.4,248.0 137.2,248.5 143.0,249.0 148.8,249.5 154.6,250.0 160.4,250.4 166.2,250.9 172.0,251.4 177.8,251.9 183.6,252.4 189.4,252.8 195.2,253.3 201.0,253.8 206.8,254.3 212.6,254.8 218.4,255.2 224.2,255.7 230.0,256.2" fill="none" stroke="#195c4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="56.0,236.4 61.8,236.9 67.6,237.3 73.4,237.8 79.2,238.2 85.0,238.7 90.8,239.1 96.6,239.6 102.4,240.0 108.2,240.4 114.0,240.9 119.8,241.4 125.6,241.8 131.4,242.2 137.2,242.7 143.0,243.2 148.8,243.6 154.6,244.1 160.4,244.5 166.2,244.9 172.0,245.4 177.8,245.8 183.6,246.3 189.4,246.8 195.2,247.2 201.0,247.7 206.8,248.1 212.6,248.6 218.4,249.0 224.2,249.4 230.0,249.9" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,2"/>
+  <text x="226.0" y="234.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500" fill="#647872" text-anchor="end">— train  -- dev</text>
+  <text x="136.0" y="334.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">Both stay high → add capacity / LR</text>
+  <rect x="268.0" y="178.0" width="224.0" height="168.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="280.0" y="198.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#195c4f" text-anchor="start">Healthy generalization</text>
+  <line x1="300.0" y1="222.0" x2="300.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="300.0" y1="312.0" x2="474.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="300.0,226.5 305.8,233.8 311.6,240.4 317.4,246.3 323.2,251.7 329.0,256.6 334.8,261.0 340.6,265.0 346.4,268.6 352.2,271.9 358.0,274.9 363.8,277.5 369.6,280.0 375.4,282.2 381.2,284.1 387.0,285.9 392.8,287.6 398.6,289.0 404.4,290.4 410.2,291.6 416.0,292.6 421.8,293.6 427.6,294.5 433.4,295.3 439.2,296.1 445.0,296.7 450.8,297.3 456.6,297.9 462.4,298.3 468.2,298.8 474.0,299.2" fill="none" stroke="#195c4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="300.0,218.4 305.8,225.0 311.6,231.0 317.4,236.5 323.2,241.6 329.0,246.3 334.8,250.5 340.6,254.4 346.4,258.0 352.2,261.3 358.0,264.3 363.8,267.1 369.6,269.6 375.4,271.9 381.2,274.1 387.0,276.0 392.8,277.8 398.6,279.5 404.4,281.0 410.2,282.3 416.0,283.6 421.8,284.8 427.6,285.8 433.4,286.8 439.2,287.7 445.0,288.5 450.8,289.3 456.6,290.0 462.4,290.6 468.2,291.2 474.0,291.7" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,2"/>
+  <text x="470.0" y="234.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500" fill="#647872" text-anchor="end">— train  -- dev</text>
+  <text x="380.0" y="334.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#195c4f" text-anchor="middle">Train &amp; dev drop together cleanly</text>
+  <rect x="512.0" y="178.0" width="224.0" height="168.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="524.0" y="198.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#be123c" text-anchor="start">Overfit (high variance)</text>
+  <line x1="544.0" y1="222.0" x2="544.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="544.0" y1="312.0" x2="718.0" y2="312.0" stroke="#425651" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="544.0,231.9 549.8,241.0 555.6,249.0 561.4,256.1 567.2,262.3 573.0,267.8 578.8,272.6 584.6,276.9 590.4,280.6 596.2,283.9 602.0,286.8 607.8,289.4 613.6,291.7 619.4,293.7 625.2,295.4 631.0,297.0 636.8,298.3 642.6,299.5 648.4,300.6 654.2,301.5 660.0,302.3 665.8,303.0 671.6,303.7 677.4,304.2 683.2,304.7 689.0,305.2 694.8,305.6 700.6,305.9 706.4,306.2 712.2,306.5 718.0,306.7" fill="none" stroke="#195c4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="544.0,223.8 549.8,234.1 555.6,242.9 561.4,250.5 567.2,257.1 573.0,262.7 578.8,267.6 584.6,271.8 590.4,275.4 596.2,278.5 602.0,281.1 607.8,282.8 613.6,283.4 619.4,283.7 625.2,283.8 631.0,283.7 636.8,283.5 642.6,283.1 648.4,282.5 654.2,281.9 660.0,281.1 665.8,280.3 671.6,279.4 677.4,278.4 683.2,277.4 689.0,276.3 694.8,275.2 700.6,274.0 706.4,272.9 712.2,271.7 718.0,270.5" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,2"/>
+  <text x="714.0" y="234.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500" fill="#647872" text-anchor="end">— train  -- dev</text>
+  <text x="624.0" y="334.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#be123c" text-anchor="middle">Dev rebounds → weight decay / stop</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Biological contrastive learning: symmetric InfoNCE and its failure modes">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Biological contrastive learning: symmetric InfoNCE and its failure modes</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Aligning paired biological modalities pulls matching pairs together on the hypersphere while pushing non-pairs apart</text>
+  <rect x="24.0" y="72.0" width="340.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Symmetric InfoNCE cosine-similarity matrix S_ij / τ</text>
+  <text x="86.0" y="141.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="end">a1</text>
+  <text x="115.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">b1</text>
+  <rect x="98.0" y="120.0" width="31.0" height="31.0" rx="4" fill="#195c4f" stroke="#12453b" stroke-width="1.2"/>
+  <text x="113.5" y="140.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  <rect x="132.0" y="120.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="147.5" y="140.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="166.0" y="120.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="181.5" y="140.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="200.0" y="120.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="215.5" y="140.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="234.0" y="120.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="249.5" y="140.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <text x="86.0" y="175.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="end">a2</text>
+  <text x="149.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">b2</text>
+  <rect x="98.0" y="154.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="113.5" y="174.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="132.0" y="154.0" width="31.0" height="31.0" rx="4" fill="#195c4f" stroke="#12453b" stroke-width="1.2"/>
+  <text x="147.5" y="174.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  <rect x="166.0" y="154.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="181.5" y="174.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="200.0" y="154.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="215.5" y="174.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="234.0" y="154.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="249.5" y="174.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <text x="86.0" y="209.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="end">a3</text>
+  <text x="183.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">b3</text>
+  <rect x="98.0" y="188.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="113.5" y="208.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="132.0" y="188.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="147.5" y="208.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="166.0" y="188.0" width="31.0" height="31.0" rx="4" fill="#195c4f" stroke="#12453b" stroke-width="1.2"/>
+  <text x="181.5" y="208.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  <rect x="200.0" y="188.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="215.5" y="208.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="234.0" y="188.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="249.5" y="208.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <text x="86.0" y="243.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="end">a4</text>
+  <text x="217.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">b4</text>
+  <rect x="98.0" y="222.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="113.5" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="132.0" y="222.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="147.5" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="166.0" y="222.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="181.5" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="200.0" y="222.0" width="31.0" height="31.0" rx="4" fill="#195c4f" stroke="#12453b" stroke-width="1.2"/>
+  <text x="215.5" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  <rect x="234.0" y="222.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="249.5" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <text x="86.0" y="277.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="end">a5</text>
+  <text x="251.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">b5</text>
+  <rect x="98.0" y="256.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="113.5" y="276.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="132.0" y="256.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="147.5" y="276.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="166.0" y="256.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="181.5" y="276.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="200.0" y="256.0" width="31.0" height="31.0" rx="4" fill="#fff1f2" stroke="#cfd8ce" stroke-width="1.2"/>
+  <text x="215.5" y="276.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">−</text>
+  <rect x="234.0" y="256.0" width="31.0" height="31.0" rx="4" fill="#195c4f" stroke="#12453b" stroke-width="1.2"/>
+  <text x="249.5" y="276.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  <text x="194.0" y="314.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="700" fill="#182b2a" text-anchor="middle">Cross-entropy along BOTH rows (a→b) and columns (b→a)!</text>
+  <rect x="384.0" y="72.0" width="352.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="396.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Three biological failure modes of InfoNCE</text>
+  <rect x="400.0" y="106.0" width="320.0" height="66.0" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="560.0" y="126.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">1. Batch-effect shortcut</text>
+  <text x="560.0" y="142.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Model aligns lab/plate/donor ID instead of biology</text>
+  <text x="560.0" y="156.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">if positives always come from the same batch!</text>
+  <rect x="400.0" y="182.0" width="320.0" height="66.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="560.0" y="202.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">2. False negatives (homologs / same cell type)</text>
+  <text x="560.0" y="218.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Two cells of the same type in one minibatch get</text>
+  <text x="560.0" y="232.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">pushed apart as &#x27;negatives&#x27; → fragments clusters.</text>
+  <rect x="400.0" y="258.0" width="320.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="560.0" y="278.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">3. Representation collapse</text>
+  <text x="560.0" y="294.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Bad temperature τ or tiny batch → all embeddings</text>
+  <text x="560.0" y="308.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">collapse onto one point. Always track retrieval top-1!</text>
+</svg>

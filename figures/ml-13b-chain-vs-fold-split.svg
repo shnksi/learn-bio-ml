@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Structural split audit: PDB Chain ID split vs. CATH Fold-Family split">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Structural split audit: PDB Chain ID split vs. CATH Fold-Family split</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Splitting PDB structures by chain ID leaks near-identical homologous folds across train and test; fold splits test real physics</text>
+  <rect x="24.0" y="72.0" width="344.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Leaky Split: Random by PDB Chain ID</text>
+  <rect x="42.0" y="108.0" width="142.0" height="92.0" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="113.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#1e40af" text-anchor="middle">Train Chains</text>
+  <text x="113.0" y="148.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">1A3N_A (globin)</text>
+  <text x="113.0" y="163.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">2DHB_A (globin)</text>
+  <text x="113.0" y="178.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">1TIM_A (TIM barrel)</text>
+  <rect x="208.0" y="108.0" width="142.0" height="92.0" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <text x="279.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#9f1239" text-anchor="middle">Test Chains</text>
+  <text x="279.0" y="148.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#9f1239" text-anchor="middle">1HHO_A (globin!)</text>
+  <text x="279.0" y="163.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#9f1239" text-anchor="middle">4HHB_B (globin!)</text>
+  <text x="279.0" y="178.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#9f1239" text-anchor="middle">7TIM_A (barrel!)</text>
+  <line x1="186.0" y1="154.0" x2="206.0" y2="154.0" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ml-arr-rose)"/>
+  <rect x="42.0" y="214.0" width="308.0" height="106.0" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="196.0" y="234.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#9f1239" text-anchor="middle">Why Chain-ID scores are inflated</text>
+  <text x="196.0" y="250.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Different PDB IDs often share &gt;80% identity &amp;</text>
+  <text x="196.0" y="264.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">  the EXACT same 3D backbone fold!</text>
+  <text x="196.0" y="279.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Model memorizes template shapes instead of</text>
+  <text x="196.0" y="293.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">  learning generalizable 3D physical interactions.</text>
+  <rect x="392.0" y="72.0" width="344.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="404.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Honest Split: Held-out CATH / SCOP Fold Family</text>
+  <rect x="410.0" y="108.0" width="142.0" height="92.0" rx="7" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.5"/>
+  <text x="481.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#12453b" text-anchor="middle">Train Families</text>
+  <text x="481.0" y="148.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">ALL Globins</text>
+  <text x="481.0" y="163.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">ALL TIM barrels</text>
+  <text x="481.0" y="178.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#425651" text-anchor="middle">ALL Rossmann</text>
+  <rect x="576.0" y="108.0" width="142.0" height="92.0" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="647.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#b45309" text-anchor="middle">Unseen Test Fold</text>
+  <text x="647.0" y="148.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#b45309" text-anchor="middle">β-Propellers ONLY</text>
+  <text x="647.0" y="163.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#b45309" text-anchor="middle">(e.g. PP2A B55β!)</text>
+  <text x="647.0" y="178.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500" fill="#b45309" text-anchor="middle">Zero fold overlap</text>
+  <line x1="564.0" y1="108.0" x2="564.0" y2="200.0" stroke="#195c4f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <rect x="410.0" y="214.0" width="308.0" height="106.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="564.0" y="234.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#12453b" text-anchor="middle">What Fold-Family holdout proves</text>
+  <text x="564.0" y="250.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Zero homologous templates in training set.</text>
+  <text x="564.0" y="264.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Accuracy drops to honest physical performance —</text>
+  <text x="564.0" y="279.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">  the exact benchmark frontier labs (Chai, DeepMind,</text>
+  <text x="564.0" y="293.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">  Baker lab) demand for any 3D structure model!</text>
+</svg>

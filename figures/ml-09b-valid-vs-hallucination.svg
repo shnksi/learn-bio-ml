@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Physical validity vs. plausible hallucinations in generative structure models">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Physical validity vs. plausible hallucinations in generative structure models</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">A generated protein can achieve low coordinate MSE yet remain physically impossible — always audit geometry, not just loss</text>
+  <rect x="24.0" y="72.0" width="344.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Physically Valid 3D Backbone (passes all checks)</text>
+  <polyline points="68.0,170.0 118.0,134.0 168.0,170.0 218.0,134.0 268.0,170.0 318.0,134.0" fill="none" stroke="#195c4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="68.0" cy="170.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <circle cx="118.0" cy="134.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <circle cx="168.0" cy="170.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <circle cx="218.0" cy="134.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <circle cx="268.0" cy="170.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <circle cx="318.0" cy="134.0" r="8.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2"/>
+  <text x="143.0" y="144.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="700" fill="#12453b" text-anchor="middle">3.8 Å</text>
+  <text x="243.0" y="144.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="700" fill="#12453b" text-anchor="middle">3.8 Å</text>
+  <rect x="40.0" y="206.0" width="312.0" height="114.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="196.0" y="226.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">Physical invariants satisfied</text>
+  <text x="196.0" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✓ Cα–Cα peptide bond length: 3.80 ± 0.1 Å</text>
+  <text x="196.0" y="256.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✓ Minimum non-bonded distance &gt; 3.0 Å (0 clashes)</text>
+  <text x="196.0" y="271.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✓ Backbone (φ, ψ) angles inside Ramachandran zones</text>
+  <text x="196.0" y="285.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✓ Right-handed α-helices (correct chirality!)</text>
+  <rect x="392.0" y="72.0" width="344.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="404.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Plausible Hallucination (low MSE, physically broken!)</text>
+  <polyline points="432.0,164.0 478.0,136.0 488.0,146.0 598.0,166.0 642.0,136.0 694.0,168.0" fill="none" stroke="#be123c" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="432.0" cy="164.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="478.0" cy="136.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="488.0" cy="146.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="598.0" cy="166.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="642.0" cy="136.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="694.0" cy="168.0" r="8.0" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+  <circle cx="483.0" cy="141.0" r="16.0" fill="none" stroke="#be123c" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="483.0" y="118.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#9f1239" text-anchor="middle">Steric clash!</text>
+  <text x="544.0" y="146.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#b45309" text-anchor="middle">6.2 Å broken bond!</text>
+  <rect x="408.0" y="206.0" width="312.0" height="114.0" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="564.0" y="226.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#9f1239" text-anchor="middle">Failure modes missed by raw MSE / RMSD</text>
+  <text x="564.0" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✕ Atoms pass through each other (d &lt; 2.5 Å clash)</text>
+  <text x="564.0" y="256.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✕ Stretched/compressed covalent bonds (unphysical)</text>
+  <text x="564.0" y="271.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">✕ Mirror-image left-handed helices (wrong chirality)</text>
+  <text x="564.0" y="285.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">→ Always report clash %, bond error &amp; designability!</text>
+</svg>

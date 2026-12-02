@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Spatial &amp; molecular graphs: permutation-invariant message passing (MPNN)">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Spatial &amp; molecular graphs: permutation-invariant message passing (MPNN)</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Graph construction is a scientific hypothesis; symmetric sum/mean neighborhood aggregation guarantees exact permutation invariance</text>
+  <rect x="24.0" y="72.0" width="346.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Spatial k-NN / radius tissue graph (message passing)</text>
+  <line x1="118.0" y1="146.0" x2="196.0" y2="198.0" stroke="#cfd8ce" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="137.5" y1="159.0" x2="157.0" y2="172.0" stroke="#195c4f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="118.0" cy="146.0" r="16.0" fill="#f7f8f2" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="118.0" y="150.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">j₁</text>
+  <line x1="274.0" y1="142.0" x2="196.0" y2="198.0" stroke="#cfd8ce" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="254.5" y1="156.0" x2="235.0" y2="170.0" stroke="#195c4f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="274.0" cy="142.0" r="16.0" fill="#f7f8f2" stroke="#b45309" stroke-width="2"/>
+  <text x="274.0" y="146.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">j₂</text>
+  <line x1="288.0" y1="232.0" x2="196.0" y2="198.0" stroke="#cfd8ce" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="265.0" y1="223.5" x2="242.0" y2="215.0" stroke="#195c4f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="288.0" cy="232.0" r="16.0" fill="#f7f8f2" stroke="#6d28d9" stroke-width="2"/>
+  <text x="288.0" y="236.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">j₃</text>
+  <line x1="192.0" y1="276.0" x2="196.0" y2="198.0" stroke="#cfd8ce" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="193.0" y1="256.5" x2="194.0" y2="237.0" stroke="#195c4f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="192.0" cy="276.0" r="16.0" fill="#f7f8f2" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="192.0" y="280.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">j₄</text>
+  <line x1="104.0" y1="234.0" x2="196.0" y2="198.0" stroke="#cfd8ce" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="127.0" y1="225.0" x2="150.0" y2="216.0" stroke="#195c4f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="104.0" cy="234.0" r="16.0" fill="#f7f8f2" stroke="#b45309" stroke-width="2"/>
+  <text x="104.0" y="238.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">j₅</text>
+  <circle cx="196.0" cy="198.0" r="22.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="2.4"/>
+  <text x="196.0" y="202.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#12453b" text-anchor="middle">Node i</text>
+  <text x="196.0" y="318.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="600" fill="#425651" text-anchor="middle">Edge e_ij = (distance, ligand–receptor pair, contact)</text>
+  <rect x="388.0" y="72.0" width="348.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="400.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">MPNN update rule &amp; O(|E|) sparse scaling</text>
+  <rect x="404.0" y="108.0" width="316.0" height="100.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="562.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700" fill="#12453b" text-anchor="middle">Permutation-equivariant layer</text>
+  <text x="562.0" y="144.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">m_ij = φ_e(h_i, h_j, e_ij)   (edge message)</text>
+  <text x="562.0" y="158.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">m_i  = Σ_{j ∈ N(i)} m_ij     (order-invariant!)</text>
+  <text x="562.0" y="173.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">h_i&#x27; = φ_h(h_i, m_i)         (node update)</text>
+  <text x="562.0" y="187.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Permuting node IDs changes output by &lt; 10⁻⁴!</text>
+  <rect x="404.0" y="222.0" width="316.0" height="100.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="562.0" y="242.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700" fill="#1e40af" text-anchor="middle">Why sparse graphs matter on spatial atlases</text>
+  <text x="562.0" y="258.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">100,000 cells in a Visium/MERFISH slice:</text>
+  <text x="562.0" y="272.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">• Dense N×N attention: 10¹⁰ edges → OOM!</text>
+  <text x="562.0" y="287.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">• Sparse k=12 k-NN graph: 1.2×10⁶ edges → fits</text>
+  <text x="562.0" y="301.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">  easily on a single laptop GPU (O(N·k)).</text>
+</svg>

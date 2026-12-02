@@ -1,0 +1,600 @@
+{
+  "01": {
+    "question": "Is the model learning biology, or just recognizing mice it already saw?",
+    "biology": ["00-the-whole-story", "00–01"],
+    "interpret": "The random-row split shares {random_rows.overlapping_mice} mice across train and validation, while the whole-mouse split shares {held_out_mice.overlapping_mice}. Only the whole-mouse split tests generalization to a brand-new animal. (Notice both numbers still score individual rows rather than pooled mouse averages.)",
+    "source": [
+      "Virtual Cell Challenge 2026 · Arc Institute",
+      "https://virtualcellchallenge.org/"
+    ],
+    "bridge": "Compare a broken random-row split against an honest whole-mouse split on the 72-mouse cortex protein table (15 readings per mouse) using a simple nearest-neighbor rule.",
+    "prompt": "If tomorrow's lab input is a brand-new mouse, which validation split gives an honest test?",
+    "answers": [
+      "Keep all 15 readings of each mouse together in either train or validation",
+      "Shuffle all 1,080 rows randomly and hold out 20%"
+    ],
+    "correct": 0,
+    "reason": "Keeping all readings of a mouse together prevents the model from cheating by memorizing individual animal fingerprints.",
+    "build": "Choose how many closest training rows (neighbors k) vote on each prediction.",
+    "controls": [
+      ["neighbors", "Neighbors (k)", [1, 3, 7]]
+    ],
+    "blocks": [
+      "Fit medians, means, and scales on training rows only",
+      "Find the k closest training protein profiles",
+      "Compare accuracy on the random-row vs. whole-mouse splits"
+    ],
+    "metrics": [
+      "row_accuracy",
+      "random_rows.row_accuracy",
+      "Random-row accuracy",
+      "held_out_mice.row_accuracy",
+      "New-mouse accuracy",
+      "higher"
+    ],
+    "extra": ["Shared mice in random split", "random_rows.overlapping_mice"],
+    "reflect": "Change k between 1, 3, and 7. Does changing the model ever fix a leaked split? In your own words, list the four biological holdout splits you will use later in the course."
+  },
+  "02": {
+    "question": "Can we train a clean linear baseline and unit-test its calculus before trusting it?",
+    "biology": ["02-dna-structure", "S1–S2 & Part 1 (02–08)"],
+    "interpret": "Your analytic directional derivative matches the finite-difference check to within {directional_error}. That confirms the gradient math is bug-free — separately from how well the linear model transfers to the 12 unseen development mice ({dev_mouse_accuracy}).",
+    "source": [
+      "Ahlmann-Eltze et al. · Nature Methods, 2025",
+      "https://www.nature.com/articles/s41592-025-02772-6"
+    ],
+    "bridge": "In real biological benchmarks, simple linear models are surprisingly hard to beat when sample sizes are small. Fit logistic regression in NumPy and verify its gradient numerically.",
+    "prompt": "A positive example (y = 1) currently has predicted probability p = 0.5 and a positive feature value (x > 0). Which way should gradient descent nudge its weight?",
+    "answers": [
+      "Decrease the weight",
+      "Increase the weight"
+    ],
+    "correct": 1,
+    "reason": "Its gradient term is (p − y)x = (0.5 − 1)x < 0. Subtracting a negative gradient increases the weight, pushing p upward toward 1.",
+    "build": "Choose the learning rate (step size) for each gradient-descent update.",
+    "controls": [
+      ["rate", "Learning rate", [0.12, 0.02, 0.35]]
+    ],
+    "blocks": [
+      "Compute linear scores (logits) z = Xw",
+      "Compute the mean logistic gradient Xᵀ(p − y) / n",
+      "Subtract rate × gradient and score unseen mice"
+    ],
+    "metrics": [
+      "loss",
+      "initial_bce",
+      "Initial training loss",
+      "final_bce",
+      "Final training loss",
+      "lower"
+    ],
+    "extra": ["Directional derivative error", "directional_error"],
+    "reflect": "Try a much smaller learning rate (0.02) at the same step budget. Separate slow optimization (training loss barely drops) from weak transfer to new mice."
+  ,
+    "budget": 100
+  },
+  "03": {
+    "question": "Does adding a nonlinear hidden layer actually beat a linear model on unseen mice?",
+    "biology": ["09-mitosis-and-meiosis", "S3–S4 & Parts 2–3"],
+    "interpret": "This two-layer MLP has {parameters} trainable parameters. Memorizing the 16-row tiny slice proves the training loop is wired right; accuracy on 12 unseen development mice ({dev_mouse_accuracy}) tests generalization — remember 1 mouse equals ~0.083 accuracy.",
+    "source": [
+      "Ahlmann-Eltze et al. · Nature Methods, 2025",
+      "https://www.nature.com/articles/s41592-025-02772-6"
+    ],
+    "bridge": "Before trusting any neural network, verify it can memorize a tiny 16-row slice, then check whether nonlinearity actually improves accuracy on unseen animals.",
+    "prompt": "Your two-layer neural network hits 100% accuracy on a tiny 16-row subset. What did that prove?",
+    "answers": [
+      "That your forward pass, loss, and PyTorch training loop are wired properly",
+      "That the model will generalize reliably to a new laboratory"
+    ],
+    "correct": 0,
+    "reason": "The tiny-batch probe is a plumbing smoke test. Real generalization can only be measured on held-out independent animals.",
+    "build": "Pick the hidden layer width and activation function. Choosing Identity collapses both layers back into a linear model.",
+    "controls": [
+      ["width", "Hidden units", [48, 8, 96]],
+      ["activation", "Hidden activation", ["GELU", "ReLU", "Identity"]]
+    ],
+    "blocks": [
+      "Project 77 protein values into a hidden layer",
+      "Apply the activation function and compute one output logit",
+      "Backpropagate binary cross-entropy and step AdamW"
+    ],
+    "metrics": [
+      "accuracy",
+      "tiny_accuracy",
+      "Tiny-set accuracy",
+      "dev_mouse_accuracy",
+      "New-mouse accuracy",
+      "higher"
+    ],
+    "extra": ["Trainable weights", "parameters"],
+    "reflect": "Switch activation to Identity at the same seed, then click 'Try squared probability error'. Notice how training loss can drop while held-out mouse accuracy barely moves.",
+    "budget": 16
+  },
+  "04": {
+    "question": "Will a genomic predictor survive when clinic ancestry recruitment flips?",
+    "biology": ["28-structure-and-inbreeding", "26–29, S5, S7 & Lab 07"],
+    "interpret": "Across {train_humans} training and {eval_humans} held-out 1000 Genomes chr22 humans ({snps} SNPs), the top 5 PCs correlate up to {max_top5_pc_ancestry_correlation} with AFR/EUR ancestry. Matched raw accuracy ({matched.raw_accuracy}) crashes to {shifted.raw_accuracy} when recruitment flips; projecting out {pcs_removed} PCs moves shifted accuracy to {shifted.residualized_accuracy}.",
+    "source": [
+      "1000 Genomes Project & Martin et al. · Nature Genetics",
+      "https://www.internationalgenome.org/"
+    ],
+    "bridge": "Test ancestry confounding directly on 1,163 real 1000 Genomes chr22 genotypes (shared with Learn Genomics Labs 07–08) and see the trade-off of projecting out top PCs.",
+    "prompt": "When you project out the top genotype Principal Components (PCs), what gets removed?",
+    "answers": [
+      "Only technical noise, leaving all causal biology untouched",
+      "Both ancestry confounding and any real trait variance pointing along those same axes"
+    ],
+    "correct": 1,
+    "reason": "PCA is unsupervised — it captures big directions of genetic variance regardless of cause, so removing PCs removes both shortcuts and any aligned biological signal.",
+    "build": "Set how strongly ancestry tracks the trait in the shifted test clinic, and how many top PCs to project out.",
+    "controls": [
+      ["agreement", "Shifted ancestry–trait agreement", [0.1, 0.5, 0.9]],
+      ["remove_pcs", "Top PCs removed", [5, 1, 10]]
+    ],
+    "blocks": [
+      "Standardize training chr22 genotypes and compute SVD",
+      "Project out the top k genotype principal components",
+      "Compare raw vs. PC-residualized models on matched and shifted clinics"
+    ],
+    "metrics": [
+      "accuracy",
+      "shifted.raw_accuracy",
+      "Raw under ancestry shift",
+      "shifted.residualized_accuracy",
+      "PC-residualized under shift",
+      "higher"
+    ],
+    "extra": ["Peak top-5 PC–ancestry |r|", "max_top5_pc_ancestry_correlation"],
+    "reflect": "Compare removing 1 PC vs. 5 PCs on this 1 Mb chr22 window. Why did local linkage disequilibrium spread ancestry across several PCs?"
+  },
+  "05": {
+    "question": "Why does Poisson fail on real RNA-seq, and how do exposure offsets isolate biology?",
+    "biology": ["30-quantitative-traits", "30–32, S6 & Lab 06"],
+    "interpret": "Across {yeast_expressed_genes} expressed real yeast WT genes, median Var/Mean is {yeast_median_var_to_mean} (Poisson expects 1.0), so Negative Binomial NLL ({yeast_nb_nll}) beats Poisson ({yeast_poisson_nll}) at dispersion θ = {yeast_nb_theta}. Under flipped sequencing depth, the offset-aware model recovers biological slope {estimated_state_log_rate_ratio} vs. analytic {analytic_log_rate_ratio}.",
+    "source": [
+      "Schurch et al. · RNA (2016) & scVI · Nature Methods",
+      "https://doi.org/10.1261/rna.053959.115"
+    ],
+    "bridge": "Measure biological overdispersion on real yeast RNA-seq replicates (Learn Genomics Lab 06) and test whether a fixed log-exposure offset survives flipped sequencing depth.",
+    "prompt": "When biological replicates consistently have variance larger than the mean, what goes wrong with a plain Poisson likelihood?",
+    "answers": [
+      "It underestimates natural biological noise and produces overconfident uncertainty",
+      "It automatically inflates its variance to match biological replicates"
+    ],
+    "correct": 0,
+    "reason": "Poisson locks Var(y|μ) = μ. Negative Binomial adds dispersion θ so Var(y|μ) = μ + μ²/θ matches real biological wobble.",
+    "build": "Choose how strongly sequencing depth correlates with biological state before flipping at test time.",
+    "controls": [
+      ["depth_effect", "Depth–state contrast", [1.0, 0.0, 1.5]]
+    ],
+    "blocks": [
+      "Measure empirical Var/Mean overdispersion on real yeast WT replicates",
+      "Fit a Negative Binomial model with a fixed log-exposure offset",
+      "Compare NLL after reversing the depth–state relationship"
+    ],
+    "metrics": [
+      "loss",
+      "shifted_nll_without_offset",
+      "State-only mean NLL",
+      "shifted_nll_with_offset",
+      "Exposure-aware NLL",
+      "lower"
+    ],
+    "extra": ["Real yeast median Var/Mean", "yeast_median_var_to_mean"],
+    "reflect": "Compare yeast Poisson vs. NB NLL, then set depth contrast to 0.0 vs. 1.5. Notice how the offset separates how hard you sequenced from true biological rate.",
+    "budget": 180
+  },
+  "06": {
+    "question": "Can a protein Transformer learn evolutionary constraints and score mutations zero-shot?",
+    "biology": ["33-neutral-theory-and-selection-tests", "33–35A (Evolution)"],
+    "interpret": "Across {held_out_values} masked residues in {dev_proteins} unseen E. coli proteins (0 shared 8-mers), the RoPE Transformer reaches {masked_dev_nats} nats vs. {per_position_prior_nats} for the per-position prior. Zero-shot Δ-LLR penalizes start-codon loss ({vep_start_codon_delta_llr}) and radical swaps ({vep_radical_delta_llr}) much more harshly than conservative swaps ({vep_conservative_delta_llr}).",
+    "source": [
+      "ESM-2 · Science (Lin et al., 2023)",
+      "https://www.science.org/doi/10.1126/science.ade2574"
+    ],
+    "bridge": "Train a compact RoPE protein Transformer via masked language modeling on homology-split E. coli proteins and inspect its zero-shot Δ-LLR mutation scores.",
+    "prompt": "In zero-shot masked variant scoring, what does a strongly negative Δ-LLR = log P(alt|ctx) − log P(ref|ctx) tell you?",
+    "answers": [
+      "The mutant residue looks far less compatible with evolutionary context than wild type",
+      "The mutation is guaranteed to cause a clinical gain-of-function disease"
+    ],
+    "correct": 0,
+    "reason": "Evolutionary likelihood measures conservation and purifying selection, not direct mechanistic or clinical proof.",
+    "build": "Choose embedding width and toggle cross-token attention vs. independent positions (or edit the attention formula).",
+    "controls": [
+      ["width", "Embedding width", [32, 16, 48]],
+      ["mixing", "Token mixing", ["attention", "independent"]]
+    ],
+    "blocks": [
+      "Embed amino-acid IDs and apply Rotary Positional Embeddings (RoPE)",
+      "Mix sequence context via multi-head scaled dot-product attention",
+      "Score masked residues and compute zero-shot Δ-LLR for mutations"
+    ],
+    "metrics": [
+      "loss",
+      "per_position_prior_nats",
+      "Per-position prior",
+      "masked_dev_nats",
+      "RoPE Transformer",
+      "lower"
+    ],
+    "extra": ["Zero-shot radical Δ-LLR", "vep_radical_delta_llr"],
+    "reflect": "Compare radical vs. conservative Δ-LLR, then turn mixing to independent. Why did removing shared 8-mers matter before evaluating masked loss?",
+    "budget": 14
+  },
+  "07": {
+    "question": "Can a strand-symmetric DNA CNN discover real regulatory motifs via ISM?",
+    "biology": ["39-genome-landscapes", "39–45 (+ Ch 21–22)"],
+    "interpret": "After holding out 100 kb blocks and filtering exact 21-mer overlaps ({dev_after_exclusion}/{dev_before_exclusion} windows kept), the CNN reaches {cnn_accuracy} vs. {kmer_baseline_accuracy} for canonical 4-mers. Reverse-complement max logit drift is {rc_max_logit_diff}. ISM peaks at base {ism_peak_position} with core/flank sensitivity ratio {ism_core_to_flank_ratio}.",
+    "source": [
+      "AlphaGenome · Google DeepMind & SpliceAI · Cell",
+      "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/"
+    ],
+    "bridge": "Train a dilated 1D DNA ConvNet on real E. coli promoters and CDS, verify reverse-complement symmetry, and use In-Silico Mutagenesis to locate regulatory motifs.",
+    "prompt": "If you replace a double-stranded DNA window with its reverse complement, what should happen to a regulatory classifier's logit?",
+    "answers": [
+      "It should stay identical (zero difference)",
+      "It should flip sign because the strand reversed"
+    ],
+    "correct": 0,
+    "reason": "Both strands represent the exact same physical double-stranded DNA element, so the prediction must be strand-invariant.",
+    "build": "Toggle exact reverse-complement symmetry on or off and pick the first-layer motif scanner width.",
+    "controls": [
+      ["equivariant", "Strand symmetry", ["rc_equivariant", "strand_naive"]],
+      ["kernel", "Motif kernel width", [7, 3, 11]]
+    ],
+    "blocks": [
+      "Hold out 100 kb genomic blocks and filter exact 21-mer overlaps",
+      "Scan both strands with a dilated 1D ConvNet and pool symmetrically",
+      "Mutate every base (ISM) to reveal the regulatory motif peak"
+    ],
+    "metrics": [
+      "accuracy",
+      "kmer_baseline_accuracy",
+      "Canonical 4-mer baseline",
+      "cnn_accuracy",
+      "Dilated DNA CNN",
+      "higher"
+    ],
+    "extra": ["ISM core/flank ratio", "ism_core_to_flank_ratio"],
+    "reflect": "Switch to strand_naive and check rc_max_logit_diff. Then look at ism_peak_position — bases 48–56 are the Shine–Dalgarno RBS and 60–62 are the start codon.",
+    "budget": 22
+  },
+  "08": {
+    "question": "Can you slash GPU memory without silently corrupting the training math?",
+    "biology": ["40-sequencing-technologies", "40–45 (Long genomes)"],
+    "interpret": "Under {precision}, accumulating 101 rows in chunks of {microbatch} differs from full-batch training by {microbatch_max_parameter_error}, stateful checkpoint restart differs by {restart_max_parameter_error}, and activation checkpointing differs by {activation_ckpt_max_grad_error}. One dense attention matrix at L = 65,536 would need {dense_attn_mib_len65536} MiB.",
+    "source": [
+      "Evo 2 · Arc Institute & FlashAttention · Dao et al.",
+      "https://arxiv.org/abs/2205.14135"
+    ],
+    "bridge": "Verify exact microbatch gradient accumulation, stateful checkpoint restarts, activation checkpointing, and bf16 mixed precision before scaling to long genomic sequences.",
+    "prompt": "How does activation checkpointing reduce peak GPU memory during training?",
+    "answers": [
+      "It discards intermediate forward activations and recomputes them during backward",
+      "It permanently deletes half the model weights before backpropagation"
+    ],
+    "correct": 0,
+    "reason": "Activation checkpointing trades modest extra forward compute for much lower memory while keeping every gradient mathematically exact.",
+    "build": "Pick the microbatch chunk size (out of 101 rows) and numerical precision mode.",
+    "controls": [
+      ["micro", "Microbatch rows", [24, 8, 50]],
+      ["precision", "Autocast precision", ["fp32", "bf16"]]
+    ],
+    "blocks": [
+      "Accumulate summed microbatch losses divided by total rows (101)",
+      "Verify stateful checkpoint restart and activation-checkpointed gradients",
+      "Calculate dense attention memory at length 4,096 vs. 65,536"
+    ],
+    "metrics": [
+      "error",
+      "microbatch_max_parameter_error",
+      "Microbatch difference",
+      "restart_max_parameter_error",
+      "Restart difference",
+      "lower"
+    ],
+    "extra": ["Activation-ckpt grad error", "activation_ckpt_max_grad_error"],
+    "reflect": "Switch precision to bf16 and compare microbatch error against fp32. Then compare dense attention memory at L = 4,096 vs. L = 65,536."
+  },
+  "09": {
+    "question": "How does flow matching generate 3D protein backbones — and what can denoisers erase?",
+    "biology": ["36-core-molecular-methods", "36–38 (Methods)"],
+    "interpret": "Using {method}, held-out PDB backbone RMSD drops from {noisy_backbone_rmsd_angstrom} Å to {restored_backbone_rmsd_angstrom} Å, and generated backbones average {generated_ca_bond_angstrom} Å Cα–Cα bond length (real PDB: {real_ca_bond_angstrom} Å). Check the 2D microscopy montage below for vanished faint spots.",
+    "source": [
+      "AlphaFold 3 · Nature & RFdiffusion / Boltz-2",
+      "https://www.nature.com/articles/s41586-024-07487-w"
+    ],
+    "bridge": "Compare straight-line rectified flow matching against DDIM diffusion on real 3D PDB backbone fragments, then audit a 2D microscopy denoiser for erased dim spots.",
+    "prompt": "Along the straight interpolation path x_t = (1 − t)x_0 + tε, what velocity target does rectified flow matching predict?",
+    "answers": [
+      "The constant straight-line vector ε − x_0 pointing from data to noise",
+      "Only the discrete helix-vs-sheet class label"
+    ],
+    "correct": 0,
+    "reason": "Differentiating x_t with respect to t gives dx_t/dt = ε − x_0, enabling straight-line ODE integration from random noise back to a clean fold.",
+    "build": "Choose the 3D generative method (flow matching vs. DDIM) and the 2D microscopy denoiser kernel width.",
+    "controls": [
+      ["method", "3D generative method", ["flow_matching", "ddim"]],
+      ["kernel", "2D denoiser kernel", [3, 1, 5]]
+    ],
+    "blocks": [
+      "Interpolate real 3D PDB backbones with Gaussian noise conditioned on fold class",
+      "Train the velocity/noise predictor and sample from pure noise",
+      "Audit Cα–Cα bond length (~3.8 Å) and inspect the 2D microscopy montage"
+    ],
+    "metrics": [
+      "loss",
+      "noisy_backbone_rmsd_angstrom",
+      "Noisy 3D RMSD (Å)",
+      "restored_backbone_rmsd_angstrom",
+      "Restored 3D RMSD (Å)",
+      "lower"
+    ],
+    "extra": ["Generated Cα–Cα bond (Å)", "generated_ca_bond_angstrom"],
+    "reflect": "Compare flow_matching vs. ddim on 3D RMSD and Cα–Cα bond length (ideal 3.80 Å). In the 2D montage, spot a faint object that average pixel MSE hides.",
+    "budget": 220
+  },
+  "10": {
+    "question": "Can a single-cell count VAE denoise UMI counts — and beat linear perturbation baselines?",
+    "biology": ["48-single-cell-and-spatial", "47–48 & Lab 09"],
+    "interpret": "On {dev_cells} held-out PBMC3k cells ({donors} donor), the {likelihood} CountVAE reaches {learned_nats_per_molecule} nats/molecule vs. {smoothed_observed_nats} for smoothed counts and {prior_nats_per_molecule} for the prior (median θ = {median_gene_dispersion_theta}). Yet on unseen perturbations, linear transfer MSE is {perturbation_linear_mse} vs. VAE latent arithmetic {perturbation_vae_mse} and control mean {perturbation_control_mean_mse}.",
+    "source": [
+      "scVI · Lopez et al. & Ahlmann-Eltze et al. · Nature Methods 2025",
+      "https://www.nature.com/articles/s41592-025-02772-6"
+    ],
+    "bridge": "Train a mini-scVI CountVAE on the 2,700 real PBMC3k cells from Learn Genomics Lab 09, then audit whether latent-space arithmetic beats a simple linear perturbation baseline.",
+    "prompt": "If a PBMC3k dataset has 2,700 single cells collected from one healthy person, what is the independent sample size for a cross-donor claim?",
+    "answers": [
+      "2,700 cells",
+      "One donor"
+    ],
+    "correct": 1,
+    "reason": "Cells from one person are nested within a single donor; proving cross-donor generalization requires holding out whole unseen donors.",
+    "build": "Choose the latent bottleneck size and count likelihood (Negative Binomial vs. Poisson).",
+    "controls": [
+      ["bottleneck", "Latent dimensions", [16, 4, 32]],
+      ["likelihood", "Count likelihood", ["nb", "poisson"]]
+    ],
+    "blocks": [
+      "Thin real PBMC3k UMI molecules 50/50 into disjoint input and target views",
+      "Train an exposure-offset CountVAE (NB or Poisson) with KL regularization",
+      "Audit unseen context×perturbation transfer against control-mean and linear baselines"
+    ],
+    "metrics": [
+      "loss",
+      "smoothed_observed_nats",
+      "Smoothed baseline",
+      "learned_nats_per_molecule",
+      "CountVAE held-out loss",
+      "lower"
+    ],
+    "extra": ["Linear perturbation MSE", "perturbation_linear_mse"],
+    "reflect": "Explain why CountVAE wins decisively on molecule denoising while simple linear Δ-transfer beats naive VAE latent arithmetic on unseen perturbations.",
+    "budget": 20
+  },
+  "11": {
+    "question": "How many neighboring cells should a spatial tissue graph listen to?",
+    "biology": ["48-single-cell-and-spatial", "48–50 (Spatial)"],
+    "interpret": "Rotating slides changes scalar predictions by at most {rotation_max_error}, and reordering cells changes them by {permutation_max_error}. Scrambling neighbor edges drops accuracy from {new_slide_accuracy} to {shuffled_neighbors_accuracy}, proving the GNN relies on genuine spatial neighborhoods.",
+    "source": [
+      "NicheCompass · spatial multi-omics",
+      "https://github.com/Lotfollahi-lab/nichecompass"
+    ],
+    "bridge": "Build a spatial message-passing GNN across tissue slides, verify exact rotation and permutation symmetries, and test what happens when neighbor scale k is misspecified.",
+    "prompt": "Rotating a microscope slide preserves every pairwise distance between cells. What should change in a distance-graph GNN's scalar predictions?",
+    "answers": [
+      "Predictions should flip sign",
+      "Only tiny floating-point roundoff"
+    ],
+    "correct": 1,
+    "reason": "Rigid rotation preserves pairwise distances (barring exact ties), so the k-NN graph and scalar predictions stay strictly invariant.",
+    "build": "Pick how many nearest neighbors send messages to each cell (the true tissue rule uses 5).",
+    "controls": [
+      ["neighbors", "Message neighbors (k)", [5, 2, 12]]
+    ],
+    "blocks": [
+      "Build a row-normalized k-NN adjacency graph for each tissue slide",
+      "Combine each cell's own features with its mean neighbor message",
+      "Evaluate held-out slides under real, rotated, reindexed, and scrambled edges"
+    ],
+    "metrics": [
+      "accuracy",
+      "shuffled_neighbors_accuracy",
+      "Scrambled edges",
+      "new_slide_accuracy",
+      "Geometric edges",
+      "higher"
+    ],
+    "extra": ["Rotation max error", "rotation_max_error"],
+    "reflect": "Set neighbors to 2 or 12. Notice how exact rotation invariance still holds (~0 error) even when choosing the wrong biological neighborhood scale hurts accuracy.",
+    "budget": 100
+  },
+  "12": {
+    "question": "Can contrastive learning match two disjoint gene panels from the same single cell?",
+    "biology": ["47-rna-seq", "47–50 (Multi-omics)"],
+    "interpret": "Across {held_out_cells} held-out PBMC3k cells (pools of {pool_size}, chance = {chance_top1}), symmetric InfoNCE at τ = {temperature} lifts cross-modal top-1 retrieval from {raw_cosine_top1} (raw cosine) to {learned_top1} (top-5 = {learned_top5}; shuffled control = {shuffled_label_top1}).",
+    "source": [
+      "OpenPhenom · Recursion & SimCLR / CLIP",
+      "https://www.rxrx.ai/phenom"
+    ],
+    "bridge": "Split real PBMC3k cells into two disjoint 64-gene views, align them in a shared embedding space with symmetric InfoNCE, and audit retrieval against chance and shuffled controls.",
+    "prompt": "In a single-cell contrastive batch, what happens when two nearly identical T cells sit in the same minibatch?",
+    "answers": [
+      "Standard InfoNCE treats them as false negatives and pushes biologically similar cells apart",
+      "InfoNCE automatically merges all cells of the same type into one positive pair"
+    ],
+    "correct": 0,
+    "reason": "Diagonal InfoNCE treats every off-diagonal cell in the batch as a negative — even biological twins of the exact same cell type.",
+    "build": "Choose the InfoNCE softmax temperature τ (smaller τ penalizes close hard negatives more sharply).",
+    "controls": [
+      ["temperature", "InfoNCE temperature τ", [0.15, 0.05, 0.5]]
+    ],
+    "blocks": [
+      "Split each real PBMC3k cell into two disjoint 64-gene views (A and B)",
+      "Train dual encoders into a shared unit sphere with symmetric InfoNCE",
+      "Score held-out retrieval against raw cosine, chance, and shuffled controls"
+    ],
+    "metrics": [
+      "accuracy",
+      "raw_cosine_top1",
+      "Raw cosine top-1",
+      "learned_top1",
+      "Contrastive top-1",
+      "higher"
+    ],
+    "extra": ["Learned top-5 retrieval", "learned_top5"],
+    "reflect": "Sweep τ across 0.05, 0.15, and 0.5. Why can strong single-donor retrieval still fail when deployed across new donors or labs?",
+    "budget": 24
+  },
+  "13": {
+    "question": "How does a 3D neural network stay exact when you rotate a protein in space?",
+    "biology": ["08-proteins-and-gene-function", "Revisit 08 (+ D1–D2 PP2A)"],
+    "interpret": "Across {dev_windows} windows from {dev_chains} held-out PDB chains, the 1-distance baseline scores {end_to_end.balanced_accuracy}, 10-distance MLP scores {all_pairs.balanced_accuracy}, and the SE(3) EGNN scores {egnn.balanced_accuracy} with scalar error {egnn.scalar_invariance_error} and 3D coordinate error {egnn.coord_equivariance_error_angstrom} Å (vs. raw-XYZ rotation drift {raw_xyz_rotation_logit_diff}).",
+    "source": [
+      "Chai-1 / Boltz-2 / AlphaFold 3 & EGNN · Satorras et al.",
+      "https://arxiv.org/abs/2102.09844"
+    ],
+    "bridge": "Benchmark a 1-distance baseline, a rotation-broken raw-XYZ MLP, and a from-scratch E(n)-Equivariant GNN on real 3D PDB protein backbones.",
+    "prompt": "Why does an EGNN update atom coordinates along relative displacement vectors (x_i − x_j) multiplied by learned scalars?",
+    "answers": [
+      "Relative differences cancel translations and rotate identically with any 3D rotation R",
+      "Scalar weights erase all 3D geometric coordinates"
+    ],
+    "correct": 0,
+    "reason": "(Rx_i + t) − (Rx_j + t) = R(x_i − x_j), so summing scalar-weighted relative vectors guarantees exact 3D coordinate equivariance.",
+    "build": "Choose the EGNN hidden feature width and number of equivariant message-passing layers.",
+    "controls": [
+      ["width", "Hidden width", [32, 16, 48]],
+      ["layers", "EGNN layers", [2, 1, 3]]
+    ],
+    "blocks": [
+      "Compute invariant squared pairwise distances ||x_i − x_j||² between Cα atoms",
+      "Update 3D coordinates equivariantly along (x_i − x_j) and node states invariantly",
+      "Benchmark against the 1-distance baseline and rotated raw-XYZ MLP"
+    ],
+    "metrics": [
+      "accuracy",
+      "end_to_end.balanced_accuracy",
+      "One-distance baseline",
+      "egnn.balanced_accuracy",
+      "SE(3) EGNN",
+      "higher"
+    ],
+    "extra": ["EGNN 3D coord equivariance error (Å)", "egnn.coord_equivariance_error_angstrom"],
+    "reflect": "Compare raw_xyz_rotation_logit_diff against egnn.scalar_invariance_error. Why should you still run the 1-distance physical baseline even after building an exact EGNN?",
+    "budget": 24
+  },
+  "14": {
+    "question": "When labels are scarce, how many pretrained weights should you let move?",
+    "biology": ["51-gwas", "51–54 (+ D3 Repeats)"],
+    "interpret": "Evaluated on {homology_held_out_proteins} unseen E. coli proteins ({homology_held_out_clusters} homology clusters, 0 shared 8-mers) after adapting on just {labelled_train_proteins} labels: frozen probe trains {frozen.trainable} params (Brier {frozen.dev_brier}), LoRA trains {adapter.trainable} params (Brier {adapter.dev_brier}, AUROC {adapter.dev_auroc}), and full fine-tuning trains {full.trainable} params (Brier {full.dev_brier}).",
+    "source": [
+      "LoRA · Hu et al. & ProteinGym / ESM-2",
+      "https://arxiv.org/abs/2106.09685"
+    ],
+    "bridge": "Compare frozen probing, Low-Rank Adaptation (LoRA), and full fine-tuning on 96 labeled proteins evaluated on zero-overlap 8-mer homology clusters.",
+    "prompt": "Why does LoRA initialize matrix B to all zeros while matrix A starts random?",
+    "answers": [
+      "So the model starts at the exact pretrained function at step 0 while B still gets nonzero gradients immediately",
+      "So both A and B stay frozen at zero throughout training"
+    ],
+    "correct": 0,
+    "reason": "At step 0, BA = 0 preserves pretrained weights identically, while ∂L/∂B depends on xAᵀ and begins learning on the very first step.",
+    "build": "Choose the bottleneck rank r of the trainable LoRA detour attached to frozen attention layers.",
+    "controls": [
+      ["rank", "LoRA adapter rank (r)", [4, 1, 8]]
+    ],
+    "blocks": [
+      "Pretrain the RoPE protein Transformer via MLM on training homology clusters",
+      "Adapt with random-frozen, pretrained-frozen, LoRA, and full fine-tuning on 96 labels",
+      "Compare Brier calibration and AUROC on zero-overlap 8-mer held-out clusters"
+    ],
+    "metrics": [
+      "loss",
+      "frozen.dev_brier",
+      "Frozen pretrained Brier",
+      "adapter.dev_brier",
+      "LoRA adapter Brier",
+      "lower"
+    ],
+    "extra": ["LoRA trainable params", "adapter.trainable"],
+    "reflect": "Compare LoRA Brier vs. full fine-tuning Brier. How can full fine-tuning achieve slightly higher AUROC while having much worse probability calibration?",
+    "budget": null
+  },
+  "15": {
+    "question": "When should a clinical model abstain — and how does uncertainty guide wet-lab batches?",
+    "biology": ["55-clinical-variant-interpretation", "55–56 (Clinical)"],
+    "interpret": "Temperature T = {temperature} cuts shifted Brier from {shifted.raw.brier} to {shifted.scaled.brier} (coverage {shifted.coverage}, selective accuracy {shifted.selective_accuracy}). In the 6-round wet-lab active-learning loop (true peak {landscape_optimum}), greedy gets trapped at {active_greedy_best}, while UCB (β = {active_beta}) reaches {active_ucb_best} vs. random {active_random_best}.",
+    "source": [
+      "Guo et al. · ICML & Closed-Loop Bio Discovery (Lila Sciences)",
+      "https://proceedings.mlr.press/v70/guo17a.html"
+    ],
+    "bridge": "Calibrate overconfident probabilities with temperature scaling, audit clinical abstention under shift, and run a 6-round closed-loop wet-lab active-learning experiment.",
+    "prompt": "Why does greedy selection (β = 0, picking only the highest predicted mean) often fail in closed-loop wet-lab optimization?",
+    "answers": [
+      "It keeps re-sampling around the starting local peak and never explores uncertain regions where the true optimum hides",
+      "It ignores the predicted fitness mean completely"
+    ],
+    "correct": 0,
+    "reason": "Without an uncertainty bonus (+βσ), the policy has no reason to test unfamiliar regions far from the initial pilot screen.",
+    "build": "Set the clinical abstention cutoff (how confident a prediction must be to accept automatically) and the UCB exploration weight β.",
+    "controls": [
+      ["cutoff", "Abstention tail cutoff", [0.25, 0.15, 0.35]],
+      ["beta", "Active-learning UCB β", [2.0, 0.0, 3.5]]
+    ],
+    "blocks": [
+      "Fit scalar temperature T on a separate calibration split and audit abstention",
+      "Inspect precision–recall tradeoffs under rare clinical prevalence",
+      "Run 6 wet-lab batches comparing Random, Greedy, and UCB policies"
+    ],
+    "metrics": [
+      "score",
+      "active_greedy_best",
+      "Greedy wet-lab best",
+      "active_ucb_best",
+      "UCB active-learning best",
+      "higher"
+    ],
+    "extra": ["Calibrated shifted Brier", "shifted.scaled.brier"],
+    "reflect": "Compare β = 0.0 vs. 2.0 and tighten the abstention cutoff. Explain how honest uncertainty powers both safe clinical deferral and efficient lab discovery."
+  },
+  "16": {
+    "question": "What evidence justifies freezing a biological model and defending it to peers?",
+    "biology": ["57-genomics-in-practice", "57–58 (+ D4–D5 SCA12)"],
+    "interpret": "The preregistered rule selected {selected} by lowest development Brier and fit temperature T = {temperature} on {calibration_mice} separate calibration mice. Record your rationale before clicking the separate button below to open the 10 reserved final mice once.",
+    "source": [
+      "Ahlmann-Eltze et al. · Nature Methods, 2025",
+      "https://www.nature.com/articles/s41592-025-02772-6"
+    ],
+    "bridge": "Run the complete four-split frozen mouse study (train / dev / calibration / final), hash-lock the winning model, and open the 10 reserved test mice strictly once.",
+    "prompt": "When are the reserved final-test labels allowed to influence which model you pick?",
+    "answers": [
+      "Whenever two models tie on development loss",
+      "Never — only after selection and calibration are frozen, for one-time final scoring"
+    ],
+    "correct": 1,
+    "reason": "Using final-test labels even to break a tie turns the test set into a development set and invalidates your final estimate.",
+    "build": "Preregister the candidate family before fitting. Notice the prevalence baseline always stays in the race.",
+    "controls": [
+      ["candidates", "Candidate family", ["all", "linear only"]]
+    ],
+    "blocks": [
+      "Fit preregistered candidates on the 40 training mice",
+      "Select by animal-level dev Brier (12 mice) and calibrate T on 10 separate mice",
+      "SHA-256 freeze the checkpoint before opening the 10 reserved final mice"
+    ],
+    "metrics": [
+      "loss",
+      "dev.prevalence.brier",
+      "Prevalence dev Brier",
+      "dev.linear.brier",
+      "Linear dev Brier",
+      "lower"
+    ],
+    "extra": ["Frozen candidate", "selected"],
+    "reflect": "Write your selection rationale before scoring the frozen checkpoint, then pick one of the three Frontier Capstone Tracks in STUDY-GUIDE.md.",
+    "budget": 16
+  }
+}

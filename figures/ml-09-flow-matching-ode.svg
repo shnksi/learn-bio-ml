@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="Conditional Flow Matching: straight-line transport from noise to 3D structure">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="355" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Conditional Flow Matching: straight-line transport from noise to 3D structure</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">Instead of noisy stochastic reverse diffusion, flow matching learns a direct velocity field v_θ(x_t, t) ≈ x₁ − x₀</text>
+  <rect x="24.0" y="72.0" width="430.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Interpolation path x_t = (1 − t) x₀ + t x₁  →  target velocity u_t = x₁ − x₀</text>
+  <circle cx="102.0" cy="198.0" r="44.0" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="102.0" y="138.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">Prior noise x₀ ~ N(0, I)</text>
+  <circle cx="84.0" cy="182.0" r="4.5" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <line x1="90.0" y1="182.0" x2="348.0" y2="174.0" stroke="#195c4f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="356.0" cy="174.0" r="4.5" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <circle cx="112.0" cy="178.0" r="4.5" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <line x1="118.0" y1="178.0" x2="368.0" y2="186.0" stroke="#195c4f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="376.0" cy="186.0" r="4.5" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <circle cx="94.0" cy="206.0" r="4.5" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <line x1="100.0" y1="206.0" x2="358.0" y2="208.0" stroke="#195c4f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="366.0" cy="208.0" r="4.5" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <circle cx="118.0" cy="214.0" r="4.5" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <line x1="124.0" y1="214.0" x2="380.0" y2="216.0" stroke="#195c4f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="388.0" cy="216.0" r="4.5" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <circle cx="86.0" cy="218.0" r="4.5" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <line x1="92.0" y1="218.0" x2="354.0" y2="224.0" stroke="#195c4f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ml-arr-teal)"/>
+  <circle cx="362.0" cy="224.0" r="4.5" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <ellipse cx="372.0" cy="198.0" rx="42.0" ry="46.0" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.8"/>
+  <text x="372.0" y="138.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="middle">Valid 3D backbone x₁</text>
+  <text x="238.0" y="166.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#12453b" text-anchor="middle">Learned ODE velocity v_θ(x_t, t)</text>
+  <rect x="48.0" y="268.0" width="382.0" height="52.0" rx="7" fill="#ffffff" stroke="#cfd8ce" stroke-width="1.5"/>
+  <text x="239.0" y="286.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Training loss:  E_{t, x₀, x₁} [ ‖ v_θ(x_t, t) − (x₁ − x₀) ‖² ]</text>
+  <text x="239.0" y="302.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Sampling: integrate dx/dt = v_θ(x, t) from t = 0 → 1 in 20–50 steps!</text>
+  <rect x="472.0" y="72.0" width="264.0" height="264.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="484.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Visual plausibility ≠ physical validity</text>
+  <rect x="486.0" y="108.0" width="236.0" height="98.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="604.0" y="128.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#b45309" text-anchor="middle">What every bio generator must check</text>
+  <text x="604.0" y="144.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Cα–Cα bond length ≈ 3.8 Å</text>
+  <text x="604.0" y="158.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Zero steric clashes (&lt; 2.5 Å)</text>
+  <text x="604.0" y="173.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Valid Ramachandran (φ, ψ) angles</text>
+  <text x="604.0" y="187.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.1" font-weight="500" fill="#425651" text-anchor="middle">• Kabsch-aligned RMSD vs. ground truth</text>
+  <rect x="486.0" y="220.0" width="236.0" height="100.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="604.0" y="240.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" fill="#12453b" text-anchor="middle">Frontier family</text>
+  <text x="604.0" y="256.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Same core math powers RFdiffusion,</text>
+  <text x="604.0" y="270.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">FrameFlow, AlphaFold3 diffusion,</text>
+  <text x="604.0" y="285.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="500" fill="#425651" text-anchor="middle">Chai-1, and Boltz-1/2 structure heads.</text>
+</svg>

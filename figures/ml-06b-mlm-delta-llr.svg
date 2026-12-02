@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="Masked language modeling (MLM) and zero-shot variant scoring (ΔLLR)">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="350" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">Masked language modeling (MLM) and zero-shot variant scoring (ΔLLR)</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">A protein language model trained only on evolutionary sequences scores missense mutations without any clinical labels</text>
+  <rect x="24.0" y="72.0" width="712.0" height="114.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Masking site i exposes evolutionary constraint learned across homologous protein families</text>
+  <rect x="44.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="73.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">M</text>
+  <rect x="110.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="139.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">K</text>
+  <rect x="176.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="205.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">V</text>
+  <rect x="242.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="271.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">L</text>
+  <rect x="308.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+  <text x="337.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="9" font-weight="700" fill="#9f1239" text-anchor="middle">[MASK]</text>
+  <rect x="374.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="403.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">G</text>
+  <rect x="440.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="469.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">A</text>
+  <rect x="506.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="535.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">D</text>
+  <rect x="572.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="601.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">R</text>
+  <rect x="638.0" y="110.0" width="58.0" height="32.0" rx="5" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.2"/>
+  <text x="667.0" y="130.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10" font-weight="700" fill="#12453b" text-anchor="middle">S</text>
+  <text x="380.0" y="166.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#425651" text-anchor="middle">Model predicts probability distribution P(aa | surrounding context) at the masked position</text>
+  <rect x="24.0" y="200.0" width="344.0" height="136.0" rx="10" fill="#f7f8f2" stroke="#e4eae2" stroke-width="1.2"/>
+  <text x="36.0" y="220.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#12453b" text-anchor="start">Predicted amino-acid probabilities at site i</text>
+  <text x="38.0" y="243.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.3" font-weight="700" fill="#195c4f" text-anchor="start">Ile (ref)</text>
+  <rect x="128.0" y="232.0" width="145.6" height="14.0" rx="3" fill="#195c4f" stroke="none" stroke-width="1.5"/>
+  <text x="279.6" y="243.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="start">p = 0.560</text>
+  <text x="38.0" y="267.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.3" font-weight="700" fill="#1d4ed8" text-anchor="start">Val (cons.)</text>
+  <rect x="128.0" y="256.0" width="72.8" height="14.0" rx="3" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <text x="206.8" y="267.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="start">p = 0.280</text>
+  <text x="38.0" y="291.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.3" font-weight="700" fill="#1d4ed8" text-anchor="start">Leu (cons.)</text>
+  <rect x="128.0" y="280.0" width="31.2" height="14.0" rx="3" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+  <text x="165.2" y="291.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="start">p = 0.120</text>
+  <text x="38.0" y="315.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.3" font-weight="700" fill="#be123c" text-anchor="start">Pro (rad.)</text>
+  <rect x="128.0" y="304.0" width="6.0" height="14.0" rx="3" fill="#be123c" stroke="none" stroke-width="1.5"/>
+  <text x="140.0" y="315.0" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.8" font-weight="500" fill="#425651" text-anchor="start">p = 0.008</text>
+  <rect x="388.0" y="200.0" width="348.0" height="136.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="562.0" y="220.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Zero-shot Variant Effect Prediction (VEP)</text>
+  <text x="562.0" y="236.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#425651" text-anchor="middle">ΔLLR = log P(alt | x₋ᵢ) − log P(ref | x₋ᵢ)</text>
+  <text x="562.0" y="265.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#425651" text-anchor="middle">• Conservative I→V: log(0.28/0.56) = −0.69 (tolerated)</text>
+  <text x="562.0" y="279.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#425651" text-anchor="middle">• Radical I→P: log(0.008/0.56) = −4.25 (deleterious!)</text>
+  <text x="562.0" y="294.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#425651" text-anchor="middle">Same formula powers ESM-1v / ESM-2 clinical VEP.</text>
+</svg>

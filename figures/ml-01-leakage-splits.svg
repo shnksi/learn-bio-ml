@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="760" height="365" role="img" aria-label="The four bio-AI leakage splits: why naive random splits lie">
+  <defs>
+    <marker id="ml-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#425651"/></marker>
+    <marker id="ml-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#195c4f"/></marker>
+    <marker id="ml-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/></marker>
+    <marker id="ml-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/></marker>
+    <marker id="ml-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#be123c"/></marker>
+    <marker id="ml-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="365" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#182b2a">The four bio-AI leakage splits: why naive random splits lie</text>
+  <text x="24" y="48" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#647872">In biology, rows are rarely independent — your test split must sever the biological unit that creates shared information</text>
+  <rect x="24.0" y="72.0" width="348.0" height="128.0" rx="8" fill="#e6f2ef" stroke="#195c4f" stroke-width="1.4"/>
+  <text x="198.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#195c4f" text-anchor="middle">1. Replicates → Group by animal / donor</text>
+  <text x="198.0" y="108.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Naive random row split: same mouse sits in</text>
+  <text x="198.0" y="122.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">train AND test (15 slices/mouse) → fake 99%!</text>
+  <text x="198.0" y="137.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Honest split: 40 train / 12 dev / 10 cal / 10 test</text>
+  <text x="198.0" y="151.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">distinct mice — zero overlapping individuals.</text>
+  <rect x="388.0" y="72.0" width="348.0" height="128.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="562.0" y="92.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">2. Proteins → Cluster by sequence homology</text>
+  <text x="562.0" y="108.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Naive random protein split: 90%-identical</text>
+  <text x="562.0" y="122.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">paralogs leak memorized motifs across splits.</text>
+  <text x="562.0" y="137.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Honest split: 8-mer / MMseqs2 clustering so</text>
+  <text x="562.0" y="151.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">train and dev share ZERO 8-mer substrings.</text>
+  <rect x="24.0" y="218.0" width="348.0" height="128.0" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="198.0" y="238.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">3. Genomes → Contiguous blocks + exclusion</text>
+  <text x="198.0" y="254.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Naive window split: overlapping/duplicated</text>
+  <text x="198.0" y="268.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">genomic windows inflate regulatory AUROC.</text>
+  <text x="198.0" y="283.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Honest split: held-out chromosomes or blocks</text>
+  <text x="198.0" y="297.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">PLUS exact k-mer homology exclusion filter.</text>
+  <rect x="388.0" y="218.0" width="348.0" height="128.0" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="562.0" y="238.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">4. 3D Structures → Split by fold family</text>
+  <text x="562.0" y="254.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Naive chain-ID split: identical domains from</text>
+  <text x="562.0" y="268.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">different PDB entries leak the exact 3D fold.</text>
+  <text x="562.0" y="283.0" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">Honest split: CATH / SCOP fold-family holdout</text>
+  <text x="562.0" y="297.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#425651" text-anchor="middle">testing true physical generalization (Unit 13).</text>
+</svg>
